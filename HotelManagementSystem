@@ -1,0 +1,361 @@
+/*
+=========================================================
+             HOTEL MANAGEMENT SYSTEM
+=========================================================
+Features
+1. Book Room
+2. View Bookings
+3. Search Customer
+4. Checkout Customer
+5. Calculate Bill
+6. Exit
+=========================================================
+*/
+
+import java.util.ArrayList;
+import java.util.Scanner;
+
+
+class Room {
+
+    int roomNumber;
+    String customerName;
+    String phoneNumber;
+    int days;
+    double bill;
+
+
+    Room(int roomNumber, String customerName, String phoneNumber, int days) {
+
+        this.roomNumber = roomNumber;
+        this.customerName = customerName;
+        this.phoneNumber = phoneNumber;
+        this.days = days;
+
+        this.bill = days * 2000; // Room charge per day
+
+    }
+
+
+    void display() {
+
+        System.out.println("------------------------------------");
+        System.out.println("Room Number   : " + roomNumber);
+        System.out.println("Customer Name : " + customerName);
+        System.out.println("Phone Number  : " + phoneNumber);
+        System.out.println("Days Stayed   : " + days);
+        System.out.println("Total Bill    : ₹" + bill);
+        System.out.println("------------------------------------");
+
+    }
+
+}
+
+
+
+public class HotelManagementSystem {
+
+
+    static Scanner sc = new Scanner(System.in);
+
+    static ArrayList<Room> bookings = new ArrayList<>();
+
+
+
+    public static void main(String[] args) {
+
+
+        int choice;
+
+
+        do {
+
+
+            System.out.println("\n=================================");
+            System.out.println("     HOTEL MANAGEMENT SYSTEM");
+            System.out.println("=================================");
+
+            System.out.println("1. Book Room");
+            System.out.println("2. View Bookings");
+            System.out.println("3. Search Customer");
+            System.out.println("4. Checkout Customer");
+            System.out.println("5. Calculate Bill");
+            System.out.println("6. Exit");
+
+            System.out.println("=================================");
+
+
+            System.out.print("Enter Choice : ");
+            choice = sc.nextInt();
+
+
+
+            switch(choice) {
+
+
+                case 1:
+                    bookRoom();
+                    break;
+
+
+                case 2:
+                    viewBookings();
+                    break;
+
+
+                case 3:
+                    searchCustomer();
+                    break;
+
+
+                case 4:
+                    checkoutCustomer();
+                    break;
+
+
+                case 5:
+                    calculateBill();
+                    break;
+
+
+                case 6:
+                    System.out.println("Thank You...");
+                    break;
+
+
+                default:
+                    System.out.println("Invalid Choice!");
+
+            }
+
+
+
+        } while(choice != 6);
+
+
+
+    }
+
+
+
+
+    //=========================================
+    // Book Room
+    //=========================================
+
+
+    static void bookRoom() {
+
+
+        System.out.print("Enter Room Number : ");
+        int room = sc.nextInt();
+
+
+        sc.nextLine();
+
+
+        System.out.print("Enter Customer Name : ");
+        String name = sc.nextLine();
+
+
+
+        System.out.print("Enter Phone Number : ");
+        String phone = sc.nextLine();
+
+
+
+        System.out.print("Enter Number of Days : ");
+        int days = sc.nextInt();
+
+
+
+        bookings.add(new Room(room, name, phone, days));
+
+
+        System.out.println("Room Booked Successfully.");
+
+    }
+
+
+
+
+    //=========================================
+    // View Bookings
+    //=========================================
+
+
+    static void viewBookings() {
+
+
+        if(bookings.isEmpty()) {
+
+
+            System.out.println("No Bookings Found.");
+
+            return;
+
+        }
+
+
+
+        for(Room r : bookings) {
+
+
+            r.display();
+
+
+        }
+
+
+    }
+    //=========================================
+    // Search Customer
+    //=========================================
+
+    static void searchCustomer() {
+
+        System.out.print("Enter Customer Name to Search : ");
+        sc.nextLine();
+
+        String name = sc.nextLine();
+
+        boolean found = false;
+
+
+        for(Room r : bookings) {
+
+
+            if(r.customerName.equalsIgnoreCase(name)) {
+
+
+                System.out.println("\nCustomer Found:");
+
+                r.display();
+
+                found = true;
+
+                break;
+
+            }
+
+        }
+
+
+        if(!found) {
+
+            System.out.println("Customer Not Found.");
+
+        }
+
+
+    }
+
+
+
+
+    //=========================================
+    // Checkout Customer
+    //=========================================
+
+    static void checkoutCustomer() {
+
+
+        System.out.print("Enter Room Number for Checkout : ");
+        int room = sc.nextInt();
+
+
+        boolean found = false;
+
+
+        for(int i = 0; i < bookings.size(); i++) {
+
+
+            if(bookings.get(i).roomNumber == room) {
+
+
+                bookings.remove(i);
+
+
+                System.out.println("Checkout Completed Successfully.");
+
+
+                found = true;
+
+                break;
+
+            }
+
+
+        }
+
+
+        if(!found) {
+
+
+            System.out.println("Room Booking Not Found.");
+
+        }
+
+
+    }
+
+
+
+
+    //=========================================
+    // Calculate Bill
+    //=========================================
+
+    static void calculateBill() {
+
+
+        System.out.print("Enter Room Number : ");
+        int room = sc.nextInt();
+
+
+        boolean found = false;
+
+
+
+        for(Room r : bookings) {
+
+
+
+            if(r.roomNumber == room) {
+
+
+
+                System.out.println("Customer Name : " + r.customerName);
+
+                System.out.println("Total Days    : " + r.days);
+
+                System.out.println("Total Bill    : ₹" + r.bill);
+
+
+
+                found = true;
+
+                break;
+
+
+            }
+
+
+        }
+
+
+
+        if(!found) {
+
+
+            System.out.println("Booking Not Found.");
+
+
+        }
+
+
+    }
+
+
+
+}

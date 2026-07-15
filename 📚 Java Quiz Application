@@ -1,0 +1,218 @@
+/*
+=========================================================
+                QUIZ APPLICATION
+=========================================================
+Features
+1. Start Quiz
+2. View Score
+3. Exit
+=========================================================
+*/
+
+import java.util.Scanner;
+
+class Question {
+
+    String question;
+    String optionA;
+    String optionB;
+    String optionC;
+    String optionD;
+    char answer;
+
+    Question(String question, String optionA, String optionB,
+             String optionC, String optionD, char answer) {
+
+        this.question = question;
+        this.optionA = optionA;
+        this.optionB = optionB;
+        this.optionC = optionC;
+        this.optionD = optionD;
+        this.answer = Character.toUpperCase(answer);
+
+    }
+
+}
+
+public class QuizApplication {
+
+    static Scanner sc = new Scanner(System.in);
+
+    static int score = 0;
+
+    static Question[] questions = {
+
+        new Question(
+            "Which keyword is used to inherit a class in Java?",
+            "implements",
+            "extends",
+            "inherit",
+            "super",
+            'B'
+        ),
+
+        new Question(
+            "Which method is the entry point of a Java program?",
+            "run()",
+            "main()",
+            "start()",
+            "execute()",
+            'B'
+        ),
+
+        new Question(
+            "Which collection allows duplicate elements?",
+            "HashSet",
+            "TreeSet",
+            "ArrayList",
+            "Map",
+            'C'
+        ),
+
+        new Question(
+            "Which package contains Scanner class?",
+            "java.io",
+            "java.sql",
+            "java.util",
+            "java.net",
+            'C'
+        ),
+
+        new Question(
+            "Which keyword is used to create an object?",
+            "class",
+            "new",
+            "this",
+            "object",
+            'B'
+        )
+
+    };
+
+    public static void main(String[] args) {
+
+        int choice;
+
+        do {
+
+            System.out.println("\n==============================");
+            System.out.println("      QUIZ APPLICATION");
+            System.out.println("==============================");
+            System.out.println("1. Start Quiz");
+            System.out.println("2. View Score");
+            System.out.println("3. Exit");
+            System.out.print("Enter Choice : ");
+
+            choice = sc.nextInt();
+
+            switch (choice) {
+
+                case 1:
+                    startQuiz();
+                    break;
+
+                case 2:
+                    System.out.println("Current Score : " + score);
+                    break;
+
+                case 3:
+                    System.out.println("Thank You!");
+                    break;
+
+                default:
+                    System.out.println("Invalid Choice!");
+
+            }
+
+        } while (choice != 3);
+
+    }
+
+    //=========================================
+    // Start Quiz
+    //=========================================
+
+    static void startQuiz() {
+
+        score = 0;
+
+        for (int i = 0; i < questions.length; i++) {
+
+            Question q = questions[i];
+
+            System.out.println("\nQuestion " + (i + 1));
+            System.out.println(q.question);
+            System.out.println("A. " + q.optionA);
+            System.out.println("B. " + q.optionB);
+            System.out.println("C. " + q.optionC);
+            System.out.println("D. " + q.optionD);
+
+            System.out.print("Enter Answer (A/B/C/D): ");
+
+            char userAnswer = Character.toUpperCase(sc.next().charAt(0));
+
+            if (userAnswer == q.answer) {
+
+                System.out.println("✅ Correct!");
+                score++;
+
+            } else {
+
+                System.out.println("❌ Wrong!");
+                System.out.println("Correct Answer : " + q.answer);
+
+            }
+
+        }
+        }
+
+        //=========================================
+        // Display Result
+        //=========================================
+
+        int totalQuestions = questions.length;
+        double percentage = (score * 100.0) / totalQuestions;
+
+        System.out.println("\n=================================");
+        System.out.println("          QUIZ RESULT");
+        System.out.println("=================================");
+        System.out.println("Total Questions : " + totalQuestions);
+        System.out.println("Correct Answers : " + score);
+        System.out.println("Wrong Answers   : " + (totalQuestions - score));
+        System.out.printf("Percentage      : %.2f%%\n", percentage);
+
+        if (percentage >= 90) {
+
+            System.out.println("Grade : A+");
+            System.out.println("Excellent Performance!");
+
+        } else if (percentage >= 80) {
+
+            System.out.println("Grade : A");
+            System.out.println("Very Good!");
+
+        } else if (percentage >= 70) {
+
+            System.out.println("Grade : B+");
+            System.out.println("Good Job!");
+
+        } else if (percentage >= 60) {
+
+            System.out.println("Grade : B");
+            System.out.println("Keep Practicing!");
+
+        } else if (percentage >= 50) {
+
+            System.out.println("Grade : C");
+            System.out.println("You Passed!");
+
+        } else {
+
+            System.out.println("Grade : F");
+            System.out.println("Better Luck Next Time!");
+
+        }
+
+    }
+
+}

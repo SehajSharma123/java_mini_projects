@@ -1,0 +1,123 @@
+package do_while;
+import java .util .*;
+public class atm_tranaction {
+
+	public static void main(String[] args) {
+				 int correctPIN = 1234;
+				 Scanner ref = new Scanner(System.in);
+				 int attempts = 0;
+ boolean isAuthenticated = false;
+ while (attempts < 3) {
+System.out.print("Enter your 4-digit PIN: ");
+  int enteredPIN = ref.nextInt();
+if (enteredPIN == correctPIN) {
+  isAuthenticated = true; break;
+
+		            } else {
+
+		                attempts++;
+
+		                System.out.println("Incorrect PIN. Attempts left: " + (3 - attempts));
+
+		            }
+
+		        }
+
+
+
+		        if (!isAuthenticated) {
+
+		            System.out.println("Too many failed attempts. Your account is locked.");
+
+		            ref.close();
+
+		            return;
+
+		        }
+int withdraw=0;
+int bal=0;
+int option;
+do {
+System.out.println("\n---- ATM Menu----");
+
+				System.out.println("1. Withdraw");
+
+				System.out.println("2. Deposit");
+
+				System.out.println("3. Balance Check");
+
+				System.out.println("4. Exit");
+
+				
+
+				System.out.println("Enter the option");
+
+				 option =ref.nextInt();
+
+				
+
+				switch(option) {
+
+				
+
+				case 1:
+
+					System.out.println("Withdraw Money");
+
+					withdraw=ref.nextInt();
+
+					if(withdraw>bal) {
+
+						System.out.println("Insufficient Balance!!");
+
+					}
+
+					else {
+
+					bal-=withdraw;
+
+					System.out.println("Please collect your cash.");
+
+					System.out.println("Your Balance is ₹" +bal);
+
+					}
+
+					break;
+
+					
+
+				case 2:
+
+					System.out.println("deposit Money");
+
+					int deposit=ref.nextInt();
+
+					bal+=deposit;
+
+					System.out.println("Your Balance is  ₹" +bal);
+
+					break;
+
+					
+
+				case 3:
+
+					System.out.println("Your Current Balance is ₹"  + bal);
+
+					break;
+
+					
+
+				case 4:
+
+					System.out.println("Thank u and visit us again");
+
+					break;
+					default:	System.out.println("Please choose correct option ");
+				}
+
+				}while(option!=4);
+ref.close();
+
+			}
+}
